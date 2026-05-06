@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Addition Island — Results</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky-top:    #bdd6eb;
+    --sky-btm:    #d4e9f5;
+    --ocean-top:  #6eabca;
+    --ocean-deep: #3d7a99;
+    --sand:       #e8d5a3;
+    --sand-dk:    #ccb478;
+    --card:       #fafdff;
+    --text-dk:    #1d3a52;
+    --text-md:    #456882;
+    --text-lt:    #7fa2b8;
+    --accent:     #e8634a;
+    --accent-dk:  #c44830;
+    --blue-tint:  #eaf4fb;
+    --blue-border:#bcd8ec;
+    --green:      #3a9a4a;
+    --green-tint: #d4f0d8;
+    --amber-tint: #fdf3da;
+    --amber:      #c48a10;
+    --red-tint:   #fde8e4;
+    --red:        #c44830;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .sky {
+    position: fixed; inset: 0;
+    background: linear-gradient(170deg, var(--sky-top) 0%, var(--sky-btm) 55%, var(--ocean-top) 55%, var(--ocean-deep) 100%);
+  }
+  .sun {
+    position: fixed; top:32px; right:13%;
+    width:52px; height:52px;
+    background: radial-gradient(circle at 38% 38%, #ffe680, #f5c030);
+    border-radius: 50%;
+    box-shadow: 0 0 0 10px rgba(245,192,48,.12), 0 0 0 22px rgba(245,192,48,.06);
+  }
+  .cloud {
+    position: fixed; background:rgba(255,255,255,.65); border-radius:100px;
+    animation: drift 44s linear infinite;
+  }
+  .cloud::before, .cloud::after { content:''; position:absolute; background:rgba(255,255,255,.65); border-radius:50%; }
+  .cloud { width:90px; height:26px; top:38px; left:10%; }
+  .cloud::before { width:40px; height:40px; top:-18px; left:8px; }
+  .cloud::after  { width:30px; height:30px; top:-12px; left:36px; }
+  @keyframes drift { from{transform:translateX(0)} to{transform:translateX(calc(100vw + 200px))} }
+
+  .island-wrap { position:fixed; bottom:28%; left:50%; transform:translateX(-50%); z-index:1; }
+  .island { width:140px; height:44px; background:radial-gradient(ellipse at 50% 100%,var(--sand) 20%,var(--sand-dk) 100%); border-radius:50%; }
+  .palm { position:absolute; bottom:100%; left:50%; transform:translateX(-50%); }
+  .trunk { width:7px; height:46px; margin:0 auto; background:linear-gradient(to right,#9a7028,#c8a050,#9a7028); border-radius:4px; transform:rotate(-5deg); transform-origin:bottom; }
+  .fronds { position:absolute; bottom:40px; left:50%; transform:translateX(-50%); }
+  .frond { position:absolute; width:40px; height:8px; border-radius:0 50% 50% 0; background:linear-gradient(to right,#2e7c2e,#4ea84e); transform-origin:0% 50%; }
+
+  /* CARD */
+  .card {
+    position: relative; z-index:10;
+    background: var(--card);
+    width: min(500px, 90vw);
+    padding: 36px 40px 32px;
+    border-radius: 24px;
+    box-shadow: 0 8px 40px rgba(20,50,80,.14), 0 2px 6px rgba(20,50,80,.07);
+    animation: rise .55s cubic-bezier(.22,1,.36,1) both;
+    text-align: center;
+  }
+  @keyframes rise { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+  .badge-icon {
+    font-size: 60px;
+    line-height: 1;
+    margin-bottom: 10px;
+    display: block;
+    animation: pop .6s cubic-bezier(.34,1.56,.64,1) .25s both;
+  }
+  @keyframes pop { from{opacity:0;transform:scale(.5)} to{opacity:1;transform:scale(1)} }
+
+  h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 34px;
+    color: var(--text-dk);
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    font-size: 15px; font-weight: 500;
+    color: var(--text-lt); margin-bottom: 26px;
+  }
+
+  /* Score ring */
+  .score-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: var(--blue-tint);
+    border: 1.5px solid var(--blue-border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+  .score-num {
+    font-family: 'Fredoka One', cursive;
+    font-size: 58px;
+    color: var(--text-dk);
+    line-height: 1;
+    animation: pop .5s cubic-bezier(.34,1.56,.64,1) .4s both;
+  }
+  .score-meta {
+    text-align: left;
+  }
+  .score-of {
+    font-size: 14px; font-weight: 600;
+    color: var(--text-lt);
+  }
+  .score-label {
+    font-size: 13px; font-weight: 500;
+    color: var(--text-md); margin-top: 2px;
+  }
+
+  /* Stars */
+  .stars-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .star {
+    font-size: 32px;
+    opacity: 0;
+    transform: scale(0) rotate(-15deg);
+    animation: star-in .45s cubic-bezier(.34,1.56,.64,1) forwards;
+  }
+  @keyframes star-in { to{opacity:1;transform:scale(1) rotate(0)} }
+
+  /* Message */
+  .message {
+    border-radius: 13px;
+    padding: 13px 16px;
+    margin-bottom: 26px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+    text-align: left;
+    border: 1.5px solid transparent;
+  }
+  .message.perfect { background:var(--green-tint); color:#1e5c28; border-color:#a8ddb0; }
+  .message.good    { background:var(--amber-tint); color:#7a5208; border-color:#f0d080; }
+  .message.try     { background:var(--red-tint);   color:#8c2a18; border-color:#f0b0a4; }
+
+  /* Buttons */
+  .btns { display:flex; gap:10px; }
+  .btn {
+    flex: 1;
+    font-family: 'Fredoka One', cursive;
+    font-size: 18px;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform .12s, box-shadow .12s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-retry {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 4px 0 var(--accent-dk), 0 6px 18px rgba(232,99,74,.22);
+  }
+  .btn-retry:hover  { transform:translateY(-2px); box-shadow:0 6px 0 var(--accent-dk), 0 10px 24px rgba(232,99,74,.26); }
+  .btn-retry:active { transform:translateY(2px);  box-shadow:0 2px 0 var(--accent-dk); }
+  .btn-lesson {
+    background: var(--blue-tint);
+    color: var(--text-dk);
+    border: 1.5px solid var(--blue-border);
+    box-shadow: 0 4px 0 #a0c4dc, 0 6px 14px rgba(20,50,80,.1);
+  }
+  .btn-lesson:hover  { transform:translateY(-2px); box-shadow:0 6px 0 #a0c4dc, 0 10px 20px rgba(20,50,80,.14); }
+  .btn-lesson:active { transform:translateY(2px);  box-shadow:0 2px 0 #a0c4dc; }
+
+  /* Confetti */
+  .cp { position:fixed; border-radius:3px; pointer-events:none; z-index:200; animation:cf linear forwards; }
+  @keyframes cf { 0%{opacity:1;transform:translateY(0) rotate(0)} 100%{opacity:0;transform:translateY(300px) rotate(600deg)} }
+</style>
+</head>
+<body>
+
+<div class="sky"></div>
+<div class="sun"></div>
+<div class="cloud"></div>
+
+<div class="island-wrap">
+  <div class="island">
+    <div class="palm">
+      <div class="fronds">
+        <div class="frond" style="transform:rotate(-72deg) translateX(3px)"></div>
+        <div class="frond" style="transform:rotate(-42deg) translateX(2px)"></div>
+        <div class="frond" style="transform:rotate(-12deg)"></div>
+        <div class="frond" style="transform:rotate(20deg) scaleX(-1)"></div>
+        <div class="frond" style="transform:rotate(50deg) scaleX(-1)"></div>
+        <div class="frond" style="transform:rotate(74deg) scaleX(-1)"></div>
+      </div>
+      <div class="trunk"></div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <span class="badge-icon" id="ico">🏆</span>
+  <h1 id="title">You finished!</h1>
+  <p class="subtitle" id="sub">Here's how you did</p>
+
+  <div class="score-wrap">
+    <div class="score-num" id="snum">0</div>
+    <div class="score-meta">
+      <div class="score-of">out of 3</div>
+      <div class="score-label" id="slabel">questions correct</div>
+    </div>
+  </div>
+
+  <div class="stars-row" id="stars"></div>
+
+  <div class="message" id="msg"></div>
+
+  <div class="btns">
+    <button class="btn btn-retry" onclick="retry()">↺ Try Again</button>
+    <button class="btn btn-lesson" onclick="lesson()">← Back to Lesson</button>
+  </div>
+</div>
+
+<script>
+const score = Number(new URLSearchParams(location.search).get('score')) || 0;
+
+const cfg = {
+  3: { ico:'🏆', title:'Perfect score!',   sub:'You got every one right.',        stars:['⭐','⭐','⭐'], delays:[.5,.75,1.0], cls:'perfect', msg:'Amazing work — you\'re an Addition Island champion! All 3 correct.' },
+  2: { ico:'🥈', title:'Great job!',        sub:'Almost there — so close!',        stars:['⭐','⭐','☆'], delays:[.5,.75,1.0], cls:'good',    msg:'You got 2 out of 3! One more round and you\'ll have it perfect.' },
+  1: { ico:'🥉', title:'Nice effort!',      sub:'Keep going — you can do it.',     stars:['⭐','☆','☆'], delays:[.5,.75,1.0], cls:'try',     msg:'1 out of 3 is a start! Try reading the lesson again, then go again.' },
+  0: { ico:'🌊', title:'Don\'t give up!',   sub:'Practice makes perfect.',         stars:['☆','☆','☆'], delays:[.5,.75,1.0], cls:'try',     msg:'No correct answers yet — but that\'s okay! Read the lesson and try again.' }
+};
+
+const c = cfg[score] ?? cfg[0];
+document.getElementById('ico').textContent    = c.ico;
+document.getElementById('title').textContent  = c.title;
+document.getElementById('sub').textContent    = c.sub;
+document.getElementById('snum').textContent   = score;
+
+const msg = document.getElementById('msg');
+msg.textContent = c.msg;
+msg.className = 'message ' + c.cls;
+
+const sr = document.getElementById('stars');
+c.stars.forEach((s, i) => {
+  const el = document.createElement('span');
+  el.className = 'star';
+  el.textContent = s;
+  el.style.animationDelay = c.delays[i] + 's';
+  sr.appendChild(el);
+});
+
+if (score >= 2) setTimeout(burst, 700);
+if (score === 3) setTimeout(burst, 1300);
+
+function burst() {
+  const cols = ['#f5c030','#e8634a','#3a9a4a','#6eabca','#e8d5a3'];
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    p.className = 'cp';
+    const sz = 6 + Math.random() * 8;
+    p.style.cssText = `left:${20+Math.random()*60}%;top:30%;width:${sz}px;height:${sz}px;background:${cols[Math.floor(Math.random()*cols.length)]};border-radius:${Math.random()>.4?'50%':'3px'};animation-duration:${.8+Math.random()*.9}s;animation-delay:${Math.random()*.3}s;transform:translateX(${(Math.random()-.5)*200}px);`;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 1800);
+  }
+}
+
+function nav(href) {
+  const c = document.querySelector('.card');
+  c.style.transition = '.28s ease';
+  c.style.opacity = '0';
+  c.style.transform = 'translateY(-14px)';
+  setTimeout(() => location.href = href, 280);
+}
+function retry()  { nav('quiz.html'); }
+function lesson() { nav('lesson.html'); }
+</script>
+</body>
+</html>
